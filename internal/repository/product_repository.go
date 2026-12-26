@@ -78,7 +78,7 @@ func GetProductByID(ctx context.Context, db DB, productID string) (*models.Produ
 		&product.UpdatedAt,
 	); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, errors.New("product not found")
+			return nil, ErrProductNotFound
 		}
 		return nil, err
 	}

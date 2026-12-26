@@ -14,6 +14,7 @@ func CartRoutes(pool *pgxpool.Pool) *http.ServeMux {
 	mux.HandleFunc("GET /", cartHandler.GetCurrentUserCartItems)
 	mux.HandleFunc("POST /items", cartHandler.AddItemToCart)
 	mux.HandleFunc("PATCH /items/{item_id}", cartHandler.UpdateCartItemQuantity)
+	mux.HandleFunc("DELETE /items/{item_id}", cartHandler.RemoveCartItem)
 
 	return mux
 }

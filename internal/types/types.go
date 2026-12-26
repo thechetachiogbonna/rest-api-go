@@ -66,10 +66,10 @@ type CartItem struct {
 }
 
 type AddItemToCartPayload struct {
-	ProductID string `json:"product_id"`
-	Quantity  int    `json:"quantity"`
+	ProductID string `json:"product_id" validate:"required,uuid"`
+	Quantity  int    `json:"quantity" validate:"required,gt=0"`
 }
 
 type UpdateCartItemQuantityPayload struct {
-	Quantity int `json:"quantity"`
+	Quantity int `json:"quantity" validate:"required,gt=0"`
 }
