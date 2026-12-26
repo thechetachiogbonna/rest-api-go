@@ -93,8 +93,7 @@ func AddItemToCart(pool *pgxpool.Pool, userID, productID string, quantity int) e
 		query = `
 			INSERT INTO carts (user_id)
 			VALUES ($1)
-			ON CONFLICT (user_id) DO UPDATE
-			SET user_id = EXCLUDED.user_id
+			ON CONFLICT (user_id) DO NOTHING
 			RETURNING id
 		`
 		err = tx.QueryRow(ctx, query, userID).Scan(&cartID)
@@ -116,4 +115,29 @@ func AddItemToCart(pool *pgxpool.Pool, userID, productID string, quantity int) e
 
 		return nil
 	})
+}
+
+func UpdateCartItemQuantity(pool *pgxpool.Pool, itemID string, quantity int) error {
+	if quantity <= 0 {
+		return errors.New("quantity must be greater than zero")
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	query := `
+		UPDATE cart_items
+		SET quantity = $2, updated_at = NOW()
+		WHERE id = $1
+	`
+	result, err := pool.Exec(ctx, query, itemID, quantity)
+	if err != nil {
+		return fmt.Errorf("failed to update cart item quantity: %w", err)
+	}
+
+	if result.RowsAffected() == 0 {
+		return errors.New("cart item not found")
+	}
+
+	return nil
 }

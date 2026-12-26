@@ -1,7 +1,7 @@
 @baseUrl = http://localhost:8000/api
 
 ### Health check
-GET {{baseUrl}}/
+GET http://localhost:8000/
 
 ### Auth - Register
 POST {{baseUrl}}/auth/register
@@ -106,6 +106,14 @@ POST {{baseUrl}}/cart/items
 Content-Type: application/json
 
 {
-  "product_id": "99e0fef7-ae8b-40c1-b716-fd1de5d0cf07",
+  "product_id": "ad2dbf64-7222-4deb-befc-bb7c02a0035a",
   "quantity": 2
+}
+
+### Cart - Update Item Quantity
+PATCH {{baseUrl}}/cart/items/99e0fef7-ae8b-40c1-b716-fd1de5d0cf07
+Content-Type: application/json
+
+{
+  "quantity": 3
 }

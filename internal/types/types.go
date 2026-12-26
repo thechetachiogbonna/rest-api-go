@@ -69,3 +69,7 @@ type AddItemToCartPayload struct {
 	ProductID string `json:"product_id"`
 	Quantity  int    `json:"quantity"`
 }
+
+type UpdateCartItemQuantityPayload struct {
+	Quantity int `json:"quantity"`
+}
